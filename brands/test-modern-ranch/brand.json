@@ -1,0 +1,59 @@
+{
+  "name": "TestModernRanch",
+  "image_backend": "openai",
+  "video_backend": "runway",
+  "description": "Smoke-test brand — V2 sprint exit. Cold modern ranch aesthetic, contrasts with a warm western-gothic look.",
+  "version": "0.1.0",
+
+  "character_descriptors": {
+    "primary_character": "QUINN",
+    "physical_signature": "Late-20s woman, sharp angular features, platinum-bleached pixie cut, slate-grey palette, minimalist black coat, contained presence",
+    "wardrobe_baseline": "Architectural minimalism: black, charcoal, white. Wool, cashmere, polished leather. Tailored, not casual.",
+    "wardrobe_avoid": "Western motifs, denim, vintage, anything period-coded",
+    "framing_default": "Spacious wide frames. Cold negative space. Subject small in vast architectural environment."
+  },
+
+  "colors": {
+    "primary": "#1a1f24",
+    "secondary": "#3a4148",
+    "accent_steel": "#7a8590",
+    "accent_white": "#f4f4f0",
+    "skin_natural": "#d4c4b8",
+    "shadow_deep": "#0a0c0f"
+  },
+
+  "lighting_palette": [
+    "overcast cold daylight from northern window",
+    "fluorescent practical, color-corrected",
+    "moonlight on poured concrete",
+    "single key from above, sharp shadow"
+  ],
+
+  "aesthetic_prompts": {
+    "scene": "Architectural photography, minimalist modern ranch interior, concrete + cold steel + glass, cinematic 35mm",
+    "texture": "Polished concrete, brushed steel, cold linen, frost on glass",
+    "mood": "Detached, contemplative, post-industrial calm, late-stage capitalism interiors",
+    "color_grade": "Cool desaturated, slight teal-grey lift in shadows, no warmth"
+  },
+
+  "locations": [
+    "Modern ranch concrete-and-glass main room",
+    "Outdoor concrete patio at dusk",
+    "Long minimalist hallway",
+    "Bathroom with single black stone basin"
+  ],
+
+  "effects_palette": ["grain", "vignette", "monochrome"],
+
+  "avoid": [
+    "Western motifs — this is Quinn, not a western-gothic character",
+    "Warm color palettes",
+    "Anything period-coded or vintage",
+    "Crowd scenes",
+    "Heavy VFX"
+  ],
+
+  "pipeline_defaults": {
+    "transcribe_model": "tiny"
+  }
+}

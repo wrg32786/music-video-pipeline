@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "cost_usd": 0.35,
+  "timestamp": "2026-05-27T17:26:18.359430+00:00",
+  "model": "gpt-image-2",
+  "prompt_used": "ENVIRONMENT SETTINGS SHEET for a music video. STYLE: Architectural photography, minimalist modern ranch interior, concrete + cold steel + glass, cinematic 35mm. TEXTURE: Polished concrete, brushed steel, cold linen, frost on glass. BASE MOOD: Detached, contemplative, post-industrial calm, late-stage capitalism interiors. CANDIDATE LOCATIONS: Modern ranch concrete-and-glass main room | Outdoor concrete patio at dusk | Long minimalist hallway | Bathroom with single black stone basin. COLOR PALETTE: primary: #1a1f24 secondary: #3a4148 accent_steel: #7a8590 accent_white: #f4f4f0 skin_natural: #d4c4b8 shadow_deep: #0a0c0f.\n\nGRID LAYOUT: 2x3 grid. Each panel depicts ONE distinct environment: interiors (show primary room with established lighting + dressing, secondary room if multi-location, transitional space), exteriors (primary landscape, hero wide shot, night exterior variant). Include palette swatch strip, 1-2 period/era marker props (e.g. specific furniture, vintage object, architectural detail), and weather/atmosphere label per panel. DO NOT include any human faces, artist likenesses, or characters — environments and objects only.\n\nVISUAL LANE: Architectural minimalism. Concrete, steel, glass. Modern ranch build — not rustic, not Western. Quinn occupies vast cold spaces as a deliberate presence, not a performer. Camera keeps distance; intimacy comes from stillness, not proximity. 35mm grain, cool color grade throughout.\n\nSPECIFIC LOCATIONS: Primary interior: main room of a modern concrete-and-glass ranch house — poured floors, floor-to-ceiling windows with northern exposure, no warm wood. Secondary interior: long minimalist hallway, single practical overhead. Exterior: concrete patio at dusk, subject silhouette against pale sky. Bathroom: single black stone basin, mirror, cold light.\n\nLIGHTING DIRECTION: Overcast cold daylight (primary). Single key from above for interiors — hard shadow, no fill. Moonlight on concrete for night exterior. No practical warmth: no candles, no amber, no golden hour. Fluorescent color-corrected if any artificial source.\n\nMOOD: Detached contemplation. Post-industrial calm. The interior state of someone who has made peace with emptiness — not grief, not longing, but a kind of earned clarity. Sparse. Still. Everything unnecessary has been removed.\n\nSETTINGS SHEET NOTES: Generate a 2x3 grid of environment panels. All panels should feel cold, spacious, and architectural. No warm tones anywhere in the grid. Emphasize concrete texture, steel fixtures, negative space. Reference materials: brutalist residential architecture, Scandinavian minimalism, contemporary ranch remodels in the Pacific Northwest.\n\nAVOID: human faces, artist likeness, characters, people, crowd scenes.",
+  "output_size": "1536x1024",
+  "grid_layout": "2x3 grid",
+  "brief_revision": "1",
+  "project": "test-modern-ranch-debut-track",
+  "brand": "TestModernRanch",
+  "api_response_id": "unknown",
+  "size": "1536x1024",
+  "quality": "high",
+  "seeds_used": []
+}

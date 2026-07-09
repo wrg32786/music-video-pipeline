@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "cost_usd": 0.0,
+  "timestamp": "2026-05-27T00:00:00Z",
+  "model": "manual",
+  "notes": "mood-proposal.md written manually for V2 smoke test — no ANTHROPIC_API_KEY in environment",
+  "tokens_input": 0,
+  "tokens_output": 0
+}

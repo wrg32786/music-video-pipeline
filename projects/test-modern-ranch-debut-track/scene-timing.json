@@ -1,0 +1,35 @@
+{
+  "end_s": 90.0,
+  "clips": [
+    {
+      "index": 1,
+      "file": "scene-01.mp4",
+      "start_s": 0.0,
+      "mode": "atmosphere"
+    },
+    {
+      "index": 2,
+      "file": "scene-02.mp4",
+      "start_s": 9.0,
+      "mode": "narrative"
+    },
+    {
+      "index": 3,
+      "file": "scene-03.mp4",
+      "start_s": 18.0,
+      "mode": "insert"
+    },
+    {
+      "index": 4,
+      "file": "scene-04.mp4",
+      "start_s": 27.0,
+      "mode": "narrative"
+    },
+    {
+      "index": 5,
+      "file": "scene-05.mp4",
+      "start_s": 36.0,
+      "mode": "atmosphere"
+    }
+  ]
+}

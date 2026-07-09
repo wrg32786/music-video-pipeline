@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "brand.json pipeline_defaults namespace (B6)",
+  "description": "Optional brand-level pipeline threshold overrides. Lives at brand.json['pipeline_defaults']. All fields are optional — absent fields inherit from config/defaults.yaml.",
+  "type": "object",
+  "properties": {
+    "transcribe_model": {
+      "type": "string",
+      "description": "Whisper model size for transcription (tiny/base/small/medium/large).",
+      "default": "medium"
+    },
+    "audio_analysis": {
+      "type": "object",
+      "description": "Audio analysis threshold overrides. Merged over defaults.yaml['audio_analysis']. Use when an artist's genre or tempo range requires different signal-processing params.",
+      "properties": {
+        "bpm_ceiling": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 300,
+          "default": 130,
+          "description": "Halve the detected BPM if it exceeds this value. Fixes librosa double-tempo detection on half-time tracks. Default 130 preserves prior hardcoded behaviour."
+        },
+        "drop_energy_threshold": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.4,
+          "description": "Fraction of RMS rise (relative to preceding baseline) required to flag an energy drop event. Lower values detect more drops; higher values detect only very pronounced energy spikes. Default 0.40 matches prior hardcoded _DROP_RISE_THRESHOLD."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effects Catalog</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d0d;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 24px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .meta {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card video {
+    width: 100%;
+    display: block;
+    background: #000;
+  }
+  .caption {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .effect-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: "SF Mono", "Consolas", monospace;
+    color: #c8e6c9;
+    flex: 1;
+  }
+  .badge {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-ok { background: #1b5e20; color: #a5d6a7; }
+  .badge-fail { background: #b71c1c; color: #ef9a9a; }
+  .badge-skip { background: #3e2723; color: #bcaaa4; }
+  .fail-note {
+    font-size: 0.7rem;
+    color: #ef9a9a;
+    padding: 6px 14px 10px;
+    word-break: break-all;
+  }
+  .reference-card .caption { background: #1c2a1c; }
+</style>
+</head>
+<body>
+<h1>Effects Catalog</h1>
+<p class="meta">Generated from EFFECT_REGISTRY &mdash; 35 effects &mdash; 35 rendered, 0 skipped, 0 failed</p>
+<div class="grid">
+<div class="card reference-card">
+  <video controls loop muted preload="metadata" src="reference.mp4"></video>
+  <div class="caption"><span class="effect-name">reference</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="aspect_1_1.mp4"></video>
+  <div class="caption"><span class="effect-name">aspect_1_1</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="aspect_cinemascope.mp4"></video>
+  <div class="caption"><span class="effect-name">aspect_cinemascope</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="barrel_distort.mp4"></video>
+  <div class="caption"><span class="effect-name">barrel_distort</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="bleach_bypass.mp4"></video>
+  <div class="caption"><span class="effect-name">bleach_bypass</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="chromatic_aberration.mp4"></video>
+  <div class="caption"><span class="effect-name">chromatic_aberration</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="cool_tint.mp4"></video>
+  <div class="caption"><span class="effect-name">cool_tint</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="cross_process.mp4"></video>
+  <div class="caption"><span class="effect-name">cross_process</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="crushed_blacks.mp4"></video>
+  <div class="caption"><span class="effect-name">crushed_blacks</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="echo_trail.mp4"></video>
+  <div class="caption"><span class="effect-name">echo_trail</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="edge_outline.mp4"></video>
+  <div class="caption"><span class="effect-name">edge_outline</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="flicker.mp4"></video>
+  <div class="caption"><span class="effect-name">flicker</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="frame_drop.mp4"></video>
+  <div class="caption"><span class="effect-name">frame_drop</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="glow_bloom.mp4"></video>
+  <div class="caption"><span class="effect-name">glow_bloom</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="grain.mp4"></video>
+  <div class="caption"><span class="effect-name">grain</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="interlace.mp4"></video>
+  <div class="caption"><span class="effect-name">interlace</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="letterbox_43.mp4"></video>
+  <div class="caption"><span class="effect-name">letterbox_43</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="light_leak.mp4"></video>
+  <div class="caption"><span class="effect-name">light_leak</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="lut.mp4"></video>
+  <div class="caption"><span class="effect-name">lut</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="monochrome.mp4"></video>
+  <div class="caption"><span class="effect-name">monochrome</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="motion_blur.mp4"></video>
+  <div class="caption"><span class="effect-name">motion_blur</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="pillarbox.mp4"></video>
+  <div class="caption"><span class="effect-name">pillarbox</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="pixelate.mp4"></video>
+  <div class="caption"><span class="effect-name">pixelate</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="posterize.mp4"></video>
+  <div class="caption"><span class="effect-name">posterize</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="scan_lines.mp4"></video>
+  <div class="caption"><span class="effect-name">scan_lines</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="sepia.mp4"></video>
+  <div class="caption"><span class="effect-name">sepia</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="shake.mp4"></video>
+  <div class="caption"><span class="effect-name">shake</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="speed_ramp.mp4"></video>
+  <div class="caption"><span class="effect-name">speed_ramp</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="strobe.mp4"></video>
+  <div class="caption"><span class="effect-name">strobe</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="tape_static.mp4"></video>
+  <div class="caption"><span class="effect-name">tape_static</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="teal_orange.mp4"></video>
+  <div class="caption"><span class="effect-name">teal_orange</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="vhs_glitch.mp4"></video>
+  <div class="caption"><span class="effect-name">vhs_glitch</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="vhs_tracking_error.mp4"></video>
+  <div class="caption"><span class="effect-name">vhs_tracking_error</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="vignette.mp4"></video>
+  <div class="caption"><span class="effect-name">vignette</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="warm_tint.mp4"></video>
+  <div class="caption"><span class="effect-name">warm_tint</span><span class="badge badge-ok">rendered</span></div>
+</div>
+<div class="card">
+  <video controls loop muted preload="metadata" src="wave_horizontal.mp4"></video>
+  <div class="caption"><span class="effect-name">wave_horizontal</span><span class="badge badge-ok">rendered</span></div>
+</div>
+</div>
+</body>
+</html>

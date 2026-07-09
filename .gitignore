@@ -1,0 +1,115 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# Virtualenvs
+.venv/
+venv/
+ENV/
+env/
+.env_cache/
+
+# Type checker caches
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+coverage.xml
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+*.env
+.env.*
+!.env.example
+
+# ── Project-specific: binary intermediates (too large for git) ────────────────
+clips/
+images/
+seeds/
+output/
+*.mp4
+*.wav
+*.mp3
+*.aac
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Allow small reference images checked in per-project
+!projects/*/refs/*.png
+!projects/*/refs/*.jpg
+!projects/*/refs/*.jpeg
+!projects/*/refs/*.webp
+
+# Allow brand source-refs and character-sheet images (artist profile pattern)
+!brands/*/source-refs/*.png
+!brands/*/source-refs/*.jpg
+!brands/*/source-refs/*.jpeg
+!brands/*/character-sheet/*.png
+!brands/*/character-sheet/*.jpg
+!brands/*/character-sheet/*.jpeg
+
+# Examples: uncomment the line below if you want example renders tracked.
+# (Be mindful of repo size — 10–30 s clips are 10–50 MB each.)
+# !examples/*/*.mp4
+
+# ── OS junk ───────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ── Brand profiles — always tracked (no binaries, no secrets) ────────────────
+!brands/
+!brands/**/*.json
+!brands/**/*.md
+
+# ── Windows OneDrive conflict files (S50 lesson) ──────────────────────────────
+# OneDrive sync creates machine-tagged duplicates that must never land in git.
+*-DESKTOP-*/
+*-LAPTOP-*/
+*-conflict*
+* (1).*
+* (2).*
+
+# Scratch runners — superseded by cli/run.py
+_run_*.py
+
+# ── One-off mutation scripts (per-project) ───────────────────────
+_scratch/
+
+# ── Generated effect demos (regen via tools/build_effects_catalog.py) ─────────
+pipeline/effects_catalog/*.mp4

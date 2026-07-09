@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "brand.json compose_defaults namespace (R1.2)",
+  "description": "Optional brand-level compose overrides. Lives at brand.json['compose_defaults']. Merged between engine defaults (config/defaults.yaml) and project compose.config.json. All fields are optional — absent fields inherit from engine defaults.",
+  "type": "object",
+  "properties": {
+    "fonts": {
+      "type": "object",
+      "description": "Font overrides for compose title renders.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Absolute path to the font file used in drawtext and intro-title overlays.",
+          "default": "C:/Windows/Fonts/arial.ttf"
+        }
+      },
+      "additionalProperties": false
+    },
+    "codec_defaults": {
+      "type": "object",
+      "description": "FFmpeg encode settings for intermediate and final compose passes.",
+      "properties": {
+        "fps": {
+          "type": "integer",
+          "default": 30,
+          "description": "Output frame rate."
+        },
+        "preset": {
+          "type": "string",
+          "default": "fast",
+          "description": "libx264 speed preset."
+        },
+        "crf": {
+          "type": "integer",
+          "default": 20,
+          "description": "libx264 constant rate factor (lower = better quality)."
+        },
+        "video_track_timescale": {
+          "type": "integer",
+          "default": 30,
+          "description": "MP4 video track timescale."
+        },
+        "audio_codec": {
+          "type": "string",
+          "default": "aac",
+          "description": "Audio codec for final output."
+        },
+        "audio_bitrate": {
+          "type": "string",
+          "default": "192k",
+          "description": "Audio bitrate for final output."
+        }
+      },
+      "additionalProperties": false
+    },
+    "title_overlay": {
+      "type": "object",
+      "description": "Drawtext title overlay rendering defaults.",
+      "properties": {
+        "drawtext_size_ratio": {
+          "type": "number",
+          "default": 0.0926,
+          "description": "Font size as ratio of frame height (100/1080 = 0.0926)."
+        },
+        "drawtext_y_anchor": {
+          "type": "string",
+          "default": "top-third",
+          "enum": [
+            "top-third"
+          ],
+          "description": "Vertical placement anchor. Only top-third is implemented."
+        }
+      },
+      "additionalProperties": false
+    },
+    "intro_title": {
+      "type": "object",
+      "description": "Letter-cascade intro title overlay defaults.",
+      "properties": {
+        "font_size_ratio": {
+          "type": "number",
+          "default": 0.1111,
+          "description": "Font size as ratio of frame height (120/1080 = 0.1111)."
+        },
+        "letter_spacing_ratio": {
+          "type": "number",
+          "default": 0.0521,
+          "description": "Letter spacing as ratio of frame width (100/1920 = 0.0521)."
+        },
+        "reveal_interval_seconds": {
+          "type": "number",
+          "default": 0.3,
+          "description": "Seconds between each letter reveal in cascade mode."
+        },
+        "reveal_mode": {
+          "type": "string",
+          "default": "cascade",
+          "enum": [
+            "cascade"
+          ],
+          "description": "Letter reveal animation mode. Only cascade is implemented."
+        }
+      },
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "description": "Audio fade settings.",
+      "properties": {
+        "fade_out_seconds": {
+          "type": "number",
+          "default": 3.0,
+          "description": "Duration in seconds of the audio fade-out at end of composition."
+        }
+      },
+      "additionalProperties": false
+    },
+    "scene_filename_pattern": {
+      "type": "string",
+      "default": "scene-{sid:02d}.mp4",
+      "description": "Python str.format pattern for clip filenames. {sid} is the scene ID integer."
+    },
+    "approval_sentinel_name": {
+      "type": "string",
+      "default": "clips.approved",
+      "description": "Filename of the approval sentinel that gates the compose stage."
+    }
+  },
+  "additionalProperties": false
+}

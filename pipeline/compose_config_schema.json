@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "compose.config.json (R1.2 extended)",
+  "description": "Per-project compose configuration. Legacy project-extras keys (trim_slow_scenes, xfade_pairs, etc.) are preserved. New cascade keys (fonts, codec_defaults, title_overlay, intro_title, audio, scene_filename_pattern, approval_sentinel_name) are optional overrides that win over brand.json['compose_defaults'] and engine defaults.",
+  "type": "object",
+  "properties": {
+    "fonts": {
+      "type": "object",
+      "description": "Font overrides for compose title renders.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Absolute path to the font file used in drawtext and intro-title overlays.",
+          "default": "C:/Windows/Fonts/arial.ttf"
+        }
+      },
+      "additionalProperties": false
+    },
+    "codec_defaults": {
+      "type": "object",
+      "description": "FFmpeg encode settings for intermediate and final compose passes.",
+      "properties": {
+        "fps": {
+          "type": "integer",
+          "default": 30,
+          "description": "Output frame rate."
+        },
+        "preset": {
+          "type": "string",
+          "default": "fast",
+          "description": "libx264 speed preset."
+        },
+        "crf": {
+          "type": "integer",
+          "default": 20,
+          "description": "libx264 constant rate factor (lower = better quality)."
+        },
+        "video_track_timescale": {
+          "type": "integer",
+          "default": 30,
+          "description": "MP4 video track timescale."
+        },
+        "audio_codec": {
+          "type": "string",
+          "default": "aac",
+          "description": "Audio codec for final output."
+        },
+        "audio_bitrate": {
+          "type": "string",
+          "default": "192k",
+          "description": "Audio bitrate for final output."
+        }
+      },
+      "additionalProperties": false
+    },
+    "title_overlay": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Drawtext title config for simple overlay (null = no overlay).",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "default": 2.0
+        },
+        "fade_out_seconds": {
+          "type": "number",
+          "default": 0.5
+        }
+      }
+    },
+    "intro_title": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Letter-cascade intro title config (null = no intro title)."
+    },
+    "audio": {
+      "type": "object",
+      "description": "Audio fade settings.",
+      "properties": {
+        "fade_out_seconds": {
+          "type": "number",
+          "default": 3.0,
+          "description": "Duration in seconds of the audio fade-out at end of composition."
+        }
+      },
+      "additionalProperties": false
+    },
+    "scene_filename_pattern": {
+      "type": "string",
+      "default": "scene-{sid:02d}.mp4",
+      "description": "Python str.format pattern for clip filenames. {sid} is the scene ID integer."
+    },
+    "approval_sentinel_name": {
+      "type": "string",
+      "default": "clips.approved",
+      "description": "Filename of the approval sentinel that gates the compose stage."
+    },
+    "trim_slow_scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "integer"
+          },
+          "trim_intro_seconds": {
+            "type": "number",
+            "default": 1.0
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Scenes to trim+slow before compositing."
+    },
+    "xfade_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_scene",
+          "to_scene"
+        ],
+        "properties": {
+          "from_scene": {
+            "type": "integer"
+          },
+          "to_scene": {
+            "type": "integer"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "default": 0.6
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fade_black_transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_scene",
+          "to_scene"
+        ],
+        "properties": {
+          "from_scene": {
+            "type": "integer"
+          },
+          "to_scene": {
+            "type": "integer"
+          },
+          "duration_seconds": {
+            "type": "number",
+            "default": 1.0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "intro_fade_seconds": {
+      "type": "number",
+      "description": "Fade-from-black duration at start."
+    },
+    "outro_fade_seconds": {
+      "type": "number",
+      "description": "Fade-to-black duration at end."
+    },
+    "audio_fade_out_seconds": {
+      "type": "number",
+      "description": "Audio fade-out duration (legacy key — prefer audio.fade_out_seconds)."
+    },
+    "apply_overlays": {
+      "type": "boolean",
+      "default": false
+    },
+    "keyframe_lock_scenes": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "Scene IDs with keyframe lock (W3.1b scope — data only, no-op in compose)."
+    },
+    "scene_effects": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Per-scene visual effect configs keyed by scene ID string."
+    }
+  },
+  "additionalProperties": false
+}

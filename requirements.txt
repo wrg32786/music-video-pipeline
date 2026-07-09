@@ -1,0 +1,36 @@
+# music-video pipeline — pinned runtime dependencies
+# Regenerate with: pip freeze > requirements.txt (after installing into a fresh venv)
+# Grouped by pipeline stage.
+
+# ── Stage 1: Transcribe ───────────────────────────────────────────────────────
+openai-whisper==20231117
+# Whisper pulls torch; pin torch separately if you need a specific CUDA build.
+# torch==2.3.0  # uncomment and set index-url for CUDA wheels
+
+# ── Stage 2: Stem separation ──────────────────────────────────────────────────
+demucs==4.0.1
+
+# ── Stage 3: Storyboard (GPT-4o via httpx) ────────────────────────────────────
+httpx==0.27.0
+httpx[http2]==0.27.0
+
+# ── Stage 4: Image render (gpt-image-2) ───────────────────────────────────────
+pillow==10.3.0
+
+# ── Stage 5: Video gen backends ───────────────────────────────────────────────
+# Veo and Omni use Google AI SDK; Hedra uses REST via httpx (no SDK needed).
+# google-genai==1.8.0  # uncomment when Veo 2 GA SDK is stable
+
+# ── Shared utilities ──────────────────────────────────────────────────────────
+python-dotenv==1.0.1
+pyyaml==6.0.1
+pydantic==2.7.1
+
+# ── CLI ───────────────────────────────────────────────────────────────────────
+typer==0.12.3
+rich==13.7.1         # typer pulls this for formatted output
+
+# ── Dev / lint / types (not required at runtime) ──────────────────────────────
+# pytest==8.2.2
+# ruff==0.4.4
+# mypy==1.10.0

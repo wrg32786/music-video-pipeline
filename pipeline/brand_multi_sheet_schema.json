@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "brand.json multi-sheet arrays (A2)",
+  "description": "Optional brand-level arrays declaring named character and settings sheets. Lives at brand.json['character_sheets'] and brand.json['settings_sheets']. When present, individual scenes can reference a sheet by id via storyboard.json scenes[].character_sheet_id / scenes[].settings_sheet_id. Single-sheet projects do not need these arrays — the 'main' default resolves to the legacy turnaround.png / settings-sheet.png paths.",
+  "type": "object",
+  "properties": {
+    "character_sheets": {
+      "type": "array",
+      "description": "Named character sheet registry. Each entry declares a sheet id used in storyboard scenes[].character_sheet_id. Files must exist at projects/<song>/character_sheets/<id>.png before seed_images runs.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short unique identifier, e.g. 'main', 'alt', 'youth'."
+          },
+          "prompt_template": {
+            "type": "string",
+            "description": "Optional prompt fragment injected when this sheet is active."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "settings_sheets": {
+      "type": "array",
+      "description": "Named settings sheet registry. Each entry declares a sheet id used in storyboard scenes[].settings_sheet_id. Files must exist at projects/<song>/settings_sheets/<id>.png before seed_images runs.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short unique identifier, e.g. 'main', 'night', 'desert'."
+          },
+          "prompt_template": {
+            "type": "string",
+            "description": "Optional prompt fragment injected when this sheet is active."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

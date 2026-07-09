@@ -1,0 +1,36 @@
+{
+  "name": "Default",
+  "description": "Neutral, clean brand profile. Override in a project-specific brand.",
+  "version": "1.0.0",
+
+  "colors": {
+    "primary": "#ea580c",
+    "primary_light": "#fb923c",
+    "text_dark": "#1e293b",
+    "text_medium": "#334155",
+    "text_light": "#64748b",
+    "bg_light": "#ffffff",
+    "bg_dark": "#1a1a2e",
+    "bg_overlay": "rgba(255, 255, 255, 0.95)",
+    "divider": "#e2e8f0",
+    "shadow": "rgba(0, 0, 0, 0.12)"
+  },
+
+  "fonts": {
+    "primary": "system-ui, -apple-system, BlinkMacSystemFont, \"SF Pro Display\", sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, monospace"
+  },
+
+  "lighting_palette": [
+    "natural daylight",
+    "soft overcast",
+    "golden hour",
+    "studio three-point"
+  ],
+
+  "aesthetic_prompts": {
+    "scene": "cinematic, clean composition, neutral color grading",
+    "texture": "sharp focus, high detail",
+    "mood": "professional, clear, direct"
+  }
+}

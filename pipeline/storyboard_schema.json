@@ -1,0 +1,276 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Music Video Storyboard",
+  "description": "Per-chunk storyboard for the music-video v2 pipeline. Contract between storyboard stage (scene-director output) and downstream: seed_images.py -> video_gen.py -> compose.py.",
+  "type": "object",
+  "required": [
+    "version",
+    "song",
+    "chunks"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "2.0",
+      "description": "Schema version. Bump minor for additive changes, major for breaking."
+    },
+    "song": {
+      "type": "object",
+      "required": [
+        "title",
+        "artist",
+        "duration_s",
+        "bpm"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "artist": {
+          "type": "string"
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total song duration in seconds."
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Beats per minute. Set to 0 if unknown; add a notes entry."
+        },
+        "key": {
+          "type": "string",
+          "description": "Musical key, e.g. 'A minor'."
+        },
+        "audio_path": {
+          "type": "string",
+          "description": "Relative path from project root to the master audio file."
+        }
+      },
+      "additionalProperties": false
+    },
+    "characters": {
+      "type": "object",
+      "description": "Character roster. Each key is a short identifier used in chunks[].characters_present. Each entry maps to a set of reference images.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "refs"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "description": "e.g. 'lead', 'love-interest', 'supporting'"
+          },
+          "description": {
+            "type": "string",
+            "description": "Physical description used in image-gen prompts."
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Relative paths to reference images from project root."
+          },
+          "lock_token": {
+            "type": "string",
+            "description": "Character-consistency prompt token reused across gpt-image-2 calls."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered list of video chunks in playback order. Index 0 = first frame.",
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "scene_id",
+          "start_s",
+          "end_s",
+          "mode",
+          "lyric_section",
+          "shot_prompt",
+          "scene_image_prompt"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based playback position. Determines concat order in compose.py."
+          },
+          "scene_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Original scene number from the storyboard doc (not playback order). Used to locate images-v3/scene-NN.png and clips-veo-v3/scene-NN.mp4."
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Clip start time in seconds relative to song start."
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Clip end time in seconds. Duration = end_s - start_s before crossfade trim."
+          },
+          "mode": {
+            "enum": [
+              "performance",
+              "narrative"
+            ],
+            "description": "performance = lead subject sings to camera, lip-sync path in video_gen. narrative = cinematic B-roll, no lip-sync."
+          },
+          "lyric_section": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Song section label. One of: 'Intro', 'Verse 1', 'Verse 2', 'Verse 3', 'Pre-Chorus', 'Pre-Chorus 2', 'Chorus 1', 'Chorus 2', 'Bridge', 'Last Chorus', 'Outro'."
+          },
+          "lyric_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Lyrics sung during this chunk. Null for instrumental/non-vocal."
+          },
+          "characters_present": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Character keys from the roster. Empty array for environment/insert shots."
+          },
+          "scene_image_prompt": {
+            "type": "string",
+            "description": "Full prompt passed to gpt-image-2 to generate the seed frame."
+          },
+          "shot_prompt": {
+            "type": "string",
+            "description": "Full motion prompt passed to Veo 3.1. Describes camera, lighting, subject behavior."
+          },
+          "camera": {
+            "type": "object",
+            "description": "Structured camera metadata. Complements shot_prompt. Used for variety-law checks across choruses.",
+            "properties": {
+              "framing": {
+                "enum": [
+                  "extreme-wide",
+                  "wide",
+                  "medium-wide",
+                  "medium",
+                  "medium-close",
+                  "close-up",
+                  "extreme-close-up",
+                  "overhead",
+                  "insert"
+                ]
+              },
+              "movement": {
+                "enum": [
+                  "locked",
+                  "handheld",
+                  "dolly-in",
+                  "dolly-out",
+                  "dolly-lateral",
+                  "tracking",
+                  "orbit",
+                  "crane",
+                  "drone",
+                  "pan",
+                  "tilt",
+                  "focus-pull"
+                ]
+              },
+              "angle": {
+                "enum": [
+                  "eye-level",
+                  "low",
+                  "high",
+                  "dutch",
+                  "overhead"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "lighting": {
+            "type": "string",
+            "description": "Primary lighting descriptor, e.g. 'golden hour', 'red neon + cool blue', 'bare bulb'."
+          },
+          "continuity_from_prev": {
+            "type": "boolean",
+            "description": "If true, video_gen uses the last frame of the preceding clip as seed to maintain spatial continuity across the cut."
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "MALE",
+              "FEMALE",
+              "BOTH",
+              "NONE",
+              "DISTINCT_MEN"
+            ],
+            "description": "Who appears in this chunk. Drives ref image selection in seed_images.py."
+          },
+          "audio_stem_slice": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Populated by video_gen at runtime when mode=performance. Null at storyboard-authoring time.",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "start_s": {
+                "type": "number"
+              },
+              "end_s": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text annotation for ambiguous calls, TODO items, review flags."
+          },
+          "keyframe_lock": {
+            "type": "boolean",
+            "default": false,
+            "description": "Per-scene Runway keyframe lock. When True, video_gen instantiates RunwayVideoBackend(keyframe_lock=True) for this scene only, pinning both first and last frames to the scene image. Defends against mid-clip face drift (e.g. scene 19 in an earlier production). Ignored for non-Runway backends. Defaults False."
+          },
+          "character_lock": {
+            "type": "boolean",
+            "default": true,
+            "description": "When true (default), seed_images.py prepends the character sheet reference to the generation call, enforcing face/likeness consistency. Set to false for B-roll scenes that should NOT contain the artist (landscapes, objects, weather, textures, hands without face). Existing storyboards without this field are treated as character_lock=true."
+          },
+          "character_sheet_id": {
+            "type": "string",
+            "default": "main",
+            "description": "Which character sheet to use as identity reference for this scene. Resolves to projects/<song>/character_sheets/<id>.png (or character-sheet/turnaround.png for 'main' / legacy). Default 'main' = single-sheet projects continue to work unchanged."
+          },
+          "settings_sheet_id": {
+            "type": "string",
+            "default": "main",
+            "description": "Which settings sheet to use as environmental reference for this scene. Resolves to projects/<song>/settings_sheets/<id>.png (or settings-sheet/settings-sheet.png for 'main' / legacy). Default 'main' = single-sheet projects continue to work unchanged."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

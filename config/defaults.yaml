@@ -1,0 +1,92 @@
+# Music-video pipeline defaults.
+# Override per-brand in brands/<artist>/brand.json,
+# per-project in projects/<slug>/config.yaml,
+# or per-run via CLI flags.
+#
+# Config merge order (later wins):
+#   1. this file (lowest priority)
+#   2. brands/<artist>/brand.json  (key: "pipeline_defaults")
+#   3. projects/<slug>/config.yaml
+#   4. CLI flags                   (highest priority)
+
+transcribe:
+  model: medium          # whisper model size: tiny/base/small/medium/large
+  language: en
+
+vocal_isolate:
+  model: htdemucs
+  stems: vocals          # two-stems mode
+
+audio_analysis:
+  sample_rate: 22050
+  drop_threshold_intensity: 0.85   # filter for effects_planner
+  bpm_ceiling: 130                 # halve detected BPM if > this (fixes double-tempo detection)
+  drop_energy_threshold: 0.40      # RMS rise fraction to flag an energy drop (0.0–1.0)
+
+storyboard:
+  mode: claude_brief     # claude_brief | openai_synthesis
+  model: gpt-5           # for openai_synthesis mode only
+  scene_duration_seconds: 8
+
+effects_planner:
+  max_effects_per_scene: 2
+  drop_intensity_minimum: 0.85    # filter noisy drops
+
+seed_images:
+  size: 1536x1024
+  quality: high
+  smoke_test_scenes: null   # null = all scenes; set to e.g. [1, 11, 19] to limit
+  augment_with_source_refs: true   # pass turnaround + N source-refs for tighter character lock
+  augment_count: 3          # how many source-refs to append (cap is gpt-image-2's 16-image input)
+
+video_gen:
+  resolution: 720p       # 720p | 1080p
+  duration_seconds: 8
+  smoke_test_scenes: null  # null = all scenes; set to e.g. [1, 11, 19] to limit
+  poll_interval_seconds: 10
+
+regen_guard:
+  max_regen_per_scene: 3          # pipeline pauses when a scene hits this many regens
+  stages_guarded: [video_gen, seed_images]  # which stages enforce the regen limit
+  # Override per-brand in brand.json["pipeline_defaults"]["regen_guard"].
+  # No project-level override — scene-level tuning belongs in storyboard.json prompt edits.
+
+compose:
+  intro_fade_seconds: 1.2
+  outro_fade_seconds: 2.5
+  audio_fade_out_seconds: 3.0
+  apply_speed_ramps: true
+  apply_overlays: false        # M5a CA two-pass branch — fixed in P1.7; safe to enable per-project via compose.config.json
+  output_resolution: 1920x1080
+  # Per-project compose.config.json fields (not set here — declared in projects/<x>/compose.config.json):
+  #   trim_slow_scenes: []        — [{scene_id, trim_intro_seconds}] scenes to trim+slow
+  #   xfade_pairs: []             — [{from_scene, to_scene, duration_seconds}] xfade transitions
+  #   intro_title: null           — {text, reveal_pattern, duration_seconds, font, position, ...}
+  #   keyframe_lock_scenes: []    — scene IDs locked to keyframes (W3.1b scope, no-op in compose)
+
+  fonts:
+    title: "C:/Windows/Fonts/arial.ttf"   # platform default; brand can override
+
+  codec_defaults:
+    fps: 30
+    preset: "fast"
+    crf: 20
+    video_track_timescale: 30
+    audio_codec: "aac"
+    audio_bitrate: "192k"
+
+  title_overlay:
+    drawtext_size_ratio: 0.0926      # 100/1080 — size relative to frame height
+    drawtext_y_anchor: "top-third"   # y = h/3 - text_h/2 placement
+
+  intro_title:
+    font_size_ratio: 0.1111          # 120/1080
+    letter_spacing_ratio: 0.0521     # 100/1920 (px on 1920 width)
+    reveal_interval_seconds: 0.3
+    reveal_mode: "cascade"           # cascade | instant | typewriter | fade (only cascade implemented)
+
+  scene_filename_pattern: "scene-{sid:02d}.mp4"
+  approval_sentinel_name: "clips.approved"
+
+  audio:
+    fade_out_seconds: 3.0

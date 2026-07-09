@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "brand": "TestModernRanch",
+  "track": "test-modern-ranch-debut-track",
+  "duration_seconds": 90.0,
+  "tempo_bpm": 117.45,
+  "scene_count": 10,
+  "continuity": {
+    "character": "QUINN",
+    "palette": "Cool desaturated steel-grey, shadow depth #0A0C0F, accent steel-blue #7A8590, skin natural #D4C4B8. No warmth, no amber, no golden hour.",
+    "camera_grammar": "Wide and medium-wide dominant. Subject small in frame. Locked-off or slow lateral drift. No handheld, no whip pans.",
+    "lighting_logic": "Northern overcast daylight primary. Single hard key from above for interiors. Moonlight on concrete for night. No warm practicals.",
+    "universal_negative": "no warm color grades, no western motifs, no denim, no vintage props, no crowd, no hand gestures, no looking down in shame"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "lyric_anchor": {"start": 0.0, "end": 9.0, "text": "[instrumental intro]"},
+      "duration_target_seconds": 9.0,
+      "subject": "NONE",
+      "framing": "Extreme wide — modern concrete ranch exterior at dusk, subject absent",
+      "seed_prompt": "Extreme wide shot of a modern ranch house, poured concrete walls and floor-to-ceiling glass, flat roof, no ornamentation, surrounded by sparse dry grass at dusk. Pale overcast sky, grey light on concrete, no warm tones. 35mm cinematic grain, cool desaturated grade, architectural photography.",
+      "motion_prompt": "Camera locked. No movement. Light slowly dims as dusk progresses. Cold and still.",
+      "shot_type": "ATMOSPHERE",
+      "character_lock": false
+    },
+    {
+      "id": 2,
+      "lyric_anchor": {"start": 9.0, "end": 18.0, "text": "[bass drone continues]"},
+      "duration_target_seconds": 9.0,
+      "subject": "QUINN",
+      "framing": "Medium wide — Quinn standing at floor-to-ceiling window, back to camera",
+      "seed_prompt": "Medium wide shot of QUINN — late-20s woman, platinum bleached pixie cut, minimalist black coat, architectural posture — standing at a floor-to-ceiling glass window of a concrete modern ranch interior. Grey overcast light from north window. Subject is small in frame, back to camera, looking out. Polished concrete floor, no furniture visible. Cool steel-grey palette. 35mm grain, cinema.",
+      "motion_prompt": "Quinn is still. Camera locked-off. No movement from either.",
+      "shot_type": "NARRATIVE",
+      "character_lock": true
+    },
+    {
+      "id": 3,
+      "lyric_anchor": {"start": 18.0, "end": 27.0, "text": "[click track, no lyrics]"},
+      "duration_target_seconds": 9.0,
+      "subject": "NONE",
+      "framing": "Close-up — black stone basin, cold water, bathroom interior",
+      "seed_prompt": "Close-up of a single matte black stone basin mounted to a brushed steel vanity wall, cold water still in the basin, a single bare overhead light casting one hard shadow below the rim. Monochrome leaning cool-grey. No human in frame. Minimalist, architectural, quiet.",
+      "motion_prompt": "No movement. Camera locked on basin. No water motion. Hard stillness.",
+      "shot_type": "INSERT",
+      "character_lock": false
+    },
+    {
+      "id": 4,
+      "lyric_anchor": {"start": 27.0, "end": 36.0, "text": "[drone harmonic rise]"},
+      "duration_target_seconds": 9.0,
+      "subject": "QUINN",
+      "framing": "Wide — Quinn walking down long minimalist hallway, away from camera",
+      "seed_prompt": "Wide shot down a long minimalist concrete hallway of a modern ranch interior. QUINN — platinum pixie cut, black minimalist coat — walks away from camera in the center of the hallway. Single overhead fluorescent light, color corrected cool-white, casting long hard shadows. Hallway recedes to a dark end. Steel-grey grade. 35mm grain.",
+      "motion_prompt": "Quinn walks slowly away. Camera locked-off. Depth increasing. No music-reactive movement.",
+      "shot_type": "NARRATIVE",
+      "character_lock": true
+    },
+    {
+      "id": 5,
+      "lyric_anchor": {"start": 36.0, "end": 45.0, "text": "[beat builds]"},
+      "duration_target_seconds": 9.0,
+      "subject": "NONE",
+      "framing": "Extreme wide — concrete patio at dusk, outdoor",
+      "seed_prompt": "Extreme wide shot of a bare concrete patio behind the modern ranch. Poured concrete ground, no furniture, perimeter wall low concrete. Dusk light pale blue-grey sky. No human in frame. Sparse dry grass beyond the perimeter. Architectural minimalism. 35mm cinematic.",
+      "motion_prompt": "Camera locked. Dusk light imperceptibly shifts from grey to near-dark. No motion.",
+      "shot_type": "ATMOSPHERE",
+      "character_lock": false
+    },
+    {
+      "id": 6,
+      "lyric_anchor": {"start": 45.0, "end": 54.0, "text": "[beat peak]"},
+      "duration_target_seconds": 9.0,
+      "subject": "QUINN",
+      "framing": "Medium close-up — Quinn's face, overcast window light, profile",
+      "seed_prompt": "Medium close-up of QUINN's face in profile, lit by cold overcast northern window light. Sharp angular features, platinum bleached pixie cut. Her expression is neutral, not sad — detached and present. Black coat collar at jaw. Cool steel-grey palette, slight teal shadow lift. No background focus. 35mm grain, cinema.",
+      "motion_prompt": "Minimal motion — Quinn's gaze shifts once, slowly, to look straight at camera. Then holds. Camera locked.",
+      "shot_type": "NARRATIVE",
+      "character_lock": true
+    },
+    {
+      "id": 7,
+      "lyric_anchor": {"start": 54.0, "end": 63.0, "text": "[drone sustain]"},
+      "duration_target_seconds": 9.0,
+      "subject": "NONE",
+      "framing": "Wide — main room of modern ranch, empty, moonlight on concrete",
+      "seed_prompt": "Wide shot of the main open-plan room of a modern concrete ranch at night. Floor-to-ceiling glass shows pale moonlight. No lights on inside — only moonlight on poured concrete floors and walls. No furniture visible except implied form. Empty, architectural, cool blue-grey. 35mm grain.",
+      "motion_prompt": "Camera locked. Moonlight static. Absolute stillness.",
+      "shot_type": "ATMOSPHERE",
+      "character_lock": false
+    },
+    {
+      "id": 8,
+      "lyric_anchor": {"start": 63.0, "end": 72.0, "text": "[final pulse]"},
+      "duration_target_seconds": 9.0,
+      "subject": "QUINN",
+      "framing": "Wide — Quinn standing on concrete patio at night, facing away",
+      "seed_prompt": "Wide shot of QUINN — platinum pixie cut, black coat — standing motionless on the concrete patio at night. Back to camera, facing the dark dry grass beyond the perimeter. Moonlight from directly above, single hard shadow below her feet. Steel-grey-black palette. Cinematic 35mm grain.",
+      "motion_prompt": "Quinn does not move. Camera makes one slow lateral drift, 10cm over 8 seconds. Moonlight static.",
+      "shot_type": "NARRATIVE",
+      "character_lock": true
+    },
+    {
+      "id": 9,
+      "lyric_anchor": {"start": 72.0, "end": 81.0, "text": "[resolution]"},
+      "duration_target_seconds": 9.0,
+      "subject": "NONE",
+      "framing": "Close-up — single overhead light fixture, concrete ceiling, abstract",
+      "seed_prompt": "Close-up of a single recessed LED light fixture set flush in a poured concrete ceiling. Hard circular light on raw concrete texture. No human in frame. The ceiling fills the entire frame — grey, cold, textural. 35mm grain. Architectural abstraction.",
+      "motion_prompt": "Camera locked on ceiling. Light static. Abstract duration.",
+      "shot_type": "INSERT",
+      "character_lock": false
+    },
+    {
+      "id": 10,
+      "lyric_anchor": {"start": 81.0, "end": 90.0, "text": "[outro, fade]"},
+      "duration_target_seconds": 9.0,
+      "subject": "QUINN",
+      "framing": "Extreme wide — Quinn and the ranch exterior at dusk, returning to opening frame",
+      "seed_prompt": "Extreme wide shot matching scene 1 — modern concrete ranch exterior at last light. QUINN is barely visible as a small dark figure standing near the entrance, facing the house. Cool desaturated grade, near-dark, last grey light from overcast sky. 35mm grain, cinematic stillness.",
+      "motion_prompt": "Quinn remains still. Camera locked. Light imperceptibly decreases to near-dark over 9 seconds. Fade to black at end.",
+      "shot_type": "ATMOSPHERE",
+      "character_lock": true
+    }
+  ]
+}

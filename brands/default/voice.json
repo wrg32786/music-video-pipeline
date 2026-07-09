@@ -1,0 +1,23 @@
+{
+  "name": "Default",
+  "description": "Neutral storytelling voice. Override in a project-specific brand.",
+  "version": "1.0.0",
+
+  "tone": "clear, direct, professional",
+  "perspective": "third-person observer",
+  "pacing": "steady",
+
+  "copy_guidelines": [
+    "Plain language. No jargon.",
+    "Active voice where possible.",
+    "Keep on-screen text short: max 8 words per line."
+  ],
+
+  "storyboard_prompt_fragment": "Tell the story with clean, clear visual language. No stylistic affectation. Let the subject carry the emotion.",
+
+  "avoid": [
+    "purple prose",
+    "excessive close-ups",
+    "fast cuts under 2s without purpose"
+  ]
+}

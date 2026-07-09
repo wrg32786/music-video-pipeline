@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "cost_usd": 0.35,
+  "timestamp": "2026-05-27T17:29:47.831193+00:00",
+  "model": "gpt-image-2",
+  "prompt_used": "CHARACTER: Late-20s woman, sharp angular features, platinum-bleached pixie cut, slate-grey palette, minimalist black coat, contained presence. WARDROBE: Architectural minimalism: black, charcoal, white. Wool, cashmere, polished leather. Tailored, not casual.. TURNAROUND: multiple angles showing the full character. AESTHETIC: dark ethereal cinematography, cold blue-violet color grade, single moonlight key source, deep shadows, film grain.\n\nBRIEF LIGHTING: Overcast cold daylight (primary). Single key from above for interiors — hard shadow, no fill. Moonlight on concrete for night exterior. No practical warmth: no candles, no amber, no golden hour. Fluorescent color-corrected if any artificial source.\n\nBRIEF MOOD: Detached contemplation. Post-industrial calm. The interior state of someone who has made peace with emptiness — not grief, not longing, but a kind of earned clarity. Sparse. Still. Everything unnecessary has been removed.",
+  "seeds_used": [
+    "quinn-portrait-1.jpg",
+    "quinn-portrait-2.jpg",
+    "quinn-portrait-3.jpg"
+  ],
+  "brief_revision": "1",
+  "output_size": "1024x1536",
+  "project": "test-modern-ranch-debut-track",
+  "brand": "TestModernRanch",
+  "api_response_id": "unknown",
+  "size": "1024x1536",
+  "quality": "high"
+}
